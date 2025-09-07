@@ -1,0 +1,30 @@
+<div class="container mt-4">
+  <h2>STEM Quiz</h2>
+
+  <!-- ✅ Step 1: Choose Category -->
+  <div *ngIf="!selectedCategory">
+    <p>Select a category to begin:</p>
+    <div class="btn-group">
+      <button *ngFor="let cat of categories" class="btn btn-primary m-2" (click)="startQuiz(cat)">
+        {{ cat }}
+      </button>
+    </div>
+  </div>
+
+  <!-- ✅ Step 2: Show Questions -->
+  <div *ngIf="selectedCategory">
+    <h3>{{ selectedCategory }} Quiz</h3>
+
+    <div *ngFor="let q of currentQuestions; let i = index" class="card mt-3 p-3">
+      <p><b>Q{{ i+1 }}. {{ q.question }}</b></p>
+
+      <div *ngFor="let option of q.options">
+        <label>
+          <input type="radio" name="q{{i}}" (change)="selectAnswer(i, option)"> {{ option }}
+        </label>
+      </div>
+    </div>
+
+    <button class="btn btn-success mt-3" (click)="submitQuiz()">Submit Quiz</button>
+  </div>
+</div>
